@@ -1,0 +1,63 @@
+<div class="login-wrap">
+  <div class="animated-bg"></div>
+  
+  <div class="login-card">
+    <div class="card-shine"></div>
+    
+    <div class="login-header">
+      <h2>✨ Welcome back</h2>
+      <p class="muted">Login in</p>
+    </div>
+
+    <form (ngSubmit)="submit()" class="form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <div class="input-wrapper">
+          <span class="input-icon">👤</span>
+          <input 
+            id="username"
+            [(ngModel)]="username" 
+            name="username"
+            placeholder="emilys or any user" 
+            type="text"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔐</span>
+          <input 
+            id="password"
+            [(ngModel)]="password" 
+            name="password"
+            placeholder="emilyspass or password" 
+            type="password"
+          />
+        </div>
+      </div>
+
+      <div *ngIf="error" class="error-box">
+        <span class="error-icon">⚠️</span> {{ error }}
+      </div>
+
+      <button type="submit" class="btn primary" [disabled]="loading">
+        <span *ngIf="!loading">→ Login In</span>
+        <span *ngIf="loading" class="spinner">⏳ Login in...</span>
+      </button>
+    </form>
+
+    <div class="demo-section">
+      <p class="demo-label">Demo Credentials</p>
+      <div class="demo-buttons">
+        <button type="button" class="demo-btn" (click)="demoLogin('emilys', 'emilyspass')">
+          👩 Emily
+        </button>
+        <button type="button" class="demo-btn" (click)="demoLogin('michaelw', 'michaelwpass')">
+          👨 Michael
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

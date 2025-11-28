@@ -1,0 +1,15 @@
+<nav class="app-nav" *ngIf="auth.isAuthenticated()">
+
+  <div class="brand">TaskFlow</div>
+
+  <button class="mobile-toggle" (click)="menuOpen = !menuOpen">
+    ☰
+  </button>
+
+  <div class="nav-actions" [class.open]="menuOpen">
+    <a routerLink="/tasks" routerLinkActive="active" class="link">📋 Tasks</a>
+    <a routerLink="/board" routerLinkActive="active" class="link">📊 Board</a>
+    <button class="btn small" (click)="logout()">Logout</button>
+  </div>
+
+</nav>

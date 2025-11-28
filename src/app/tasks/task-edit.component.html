@@ -1,0 +1,39 @@
+<div class="edit-wrap fade-page">
+  <div class="edit-card float-card">
+
+    <h2 class="form-title">
+      {{ editing ? '✏️ Edit Task' : '🆕 New Task' }}
+    </h2>
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+
+      <label class="form-label">Title</label>
+      <input class="input" formControlName="title" />
+      <div class="error" *ngIf="form.get('title')?.invalid && form.get('title')?.touched">
+        Title is required
+      </div>
+
+      <label class="form-label">Description</label>
+      <textarea class="input textarea" formControlName="description"></textarea>
+
+      <label class="form-label">Status</label>
+      <select class="input select" formControlName="status">
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>Completed</option>
+      </select>
+
+      <label class="form-label">Due Date</label>
+      <input type="date" class="input" formControlName="dueDate" />
+
+      <div class="actions">
+        <button class="btn ghost" type="button" (click)="cancel()">Cancel</button>
+        <button class="btn primary" type="submit" [disabled]="form.invalid || isCompleted">
+          Save
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>

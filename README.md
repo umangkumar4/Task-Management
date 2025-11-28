@@ -1,27 +1,50 @@
-# TaskManagement
+## About this project (short)
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.16.
+This is a small Task Management app made with Angular. The code is simple and written in a way a junior developer would use — plain words and short comments. The app uses demo APIs and localStorage so you can try features without a backend.
 
-## Development server
+Main features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Login (demo tokens)
+- Task list with search, filter, and sort
+- Add / edit tasks
+- Kanban board (drag and drop to change status)
+- Single-task view (view and edit)
+- Token refresh using a demo refresh endpoint
 
-## Code scaffolding
+Quick start
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+1. Install dependencies:
 
-## Build
+```bash
+npm install
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+2. Run the app:
 
-## Running unit tests
+```bash
+npm start
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+3. Run tests:
 
-## Running end-to-end tests
+```bash
+npm test
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Pages and routes (simple)
 
-## Further help
+- `/login` — sign in. There are demo buttons to fill username and password.
+- `/tasks` — list of tasks (cards). Click View to see single task.
+- `/tasks/new` — add a task.
+- `/tasks/edit/:id` — edit a task.
+- `/tasks/view/:id` — single task page (with Edit button).
+- `/board` — kanban board. Drag a card to another column to change its status.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Notes for devs (simple)
+
+- Tasks are saved to `localStorage`. The app loads initial demo tasks from JSONPlaceholder and adds descriptions and due dates.
+- `AuthService` talks to DummyJSON for login and refresh. `AuthInterceptor` adds the access token to requests and tries to refresh when a 401 happens.
+- The kanban board updates the task status when you drop a card into another column; it then reloads tasks so the columns show the new status.
+
+
+This README uses plain wording to be easy to read.

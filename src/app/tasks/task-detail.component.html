@@ -1,0 +1,50 @@
+<div class="task-page fade-page">
+
+  <div *ngIf="loading" class="card loading-card scale-in">
+    <div class="loader"></div>
+    <p>Loading task details...</p>
+  </div>
+
+  <div *ngIf="!loading && task" class="card detail-card float-card fade-in">
+
+    <div class="detail-header">
+      <h1 class="title">{{ task.title }}</h1>
+
+      <div class="actions">
+        <button class="btn ghost" (click)="back()">← Back</button>
+        <button class="btn primary" (click)="edit()">✏️ Edit</button>
+      </div>
+    </div>
+
+    <div class="meta">
+      <span class="status-pill"
+        [ngClass]="{
+          pending: task.status === 'Pending',
+          inprogress: task.status === 'In Progress',
+          completed: task.status === 'Completed'
+        }"
+      >
+        {{ task.status }}
+      </span>
+
+      <span class="due">📅 <strong>Due:</strong> {{ task.dueDate | date: "mediumDate" }}</span>
+    </div>
+
+    <p class="description">{{ task.description }}</p>
+
+    <div class="extras">
+      <div class="extra-row">
+        <strong>Task ID:</strong> <span>{{ task.id }}</span>
+      </div>
+      <div class="extra-row">
+        <strong>Completed:</strong> <span>{{ task.completed ? "Yes" : "No" }}</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div *ngIf="!loading && !task" class="card empty-card fade-in scale-in">
+    <p>⚠️ Task not found.</p>
+  </div>
+
+</div>

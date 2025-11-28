@@ -1,0 +1,178 @@
+/* Full Page Layout */
+.task-page {
+  min-height: 100vh;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: linear-gradient(135deg, #e9d5ff, #c7d2fe, #fecaca);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+/* Main Cards */
+.card {
+  width: 100%;
+  max-width: 700px;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.12);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.16);
+}
+
+/* Header */
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  color: #1e1e2d;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  font-weight: 600;
+}
+
+.btn.ghost {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid #e5e7eb;
+}
+
+.btn.ghost:hover {
+  background: #f3f4f6;
+  transform: translateY(-2px);
+}
+
+.btn.primary {
+  background: linear-gradient(90deg, #5b21b6, #7c3aed);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.45);
+}
+
+/* Meta */
+.meta {
+  margin-top: 18px;
+  display: flex;
+  gap: 20px;
+}
+
+/* Status Pills */
+.status-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.status-pill.pending {
+  background: #fff7ed;
+  color: #92400e;
+}
+
+.status-pill.inprogress {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.status-pill.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Text */
+.description {
+  margin-top: 18px;
+  color: #374151;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.extras {
+  margin-top: 24px;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 14px;
+}
+
+.extra-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+/* Loading UI */
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #ddd;
+  border-top-color: #7c3aed;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: auto;
+}
+
+/* Animations */
+@keyframes fadePage {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-page {
+  animation: fadePage 0.8s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fade 0.6s ease;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.scale-in {
+  animation: scaleIn 0.4s ease;
+}
+
+/* Background gradient animation */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Loading Spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

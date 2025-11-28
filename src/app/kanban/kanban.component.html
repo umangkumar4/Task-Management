@@ -1,0 +1,125 @@
+<div class="kanban-wrap">
+  <div class="kanban-header">
+    <h1>📊 Kanban Board</h1>
+    <p>Drag and drop tasks to update their status</p>
+  </div>
+
+  <div class="kanban-board">
+    <!-- PENDING COLUMN -->
+    <div class="kanban-column">
+      <div class="column-header">
+        <h2>📋 Pending</h2>
+        <span class="count">{{ pending.length }}</span>
+      </div>
+      <div
+        cdkDropList
+        #pendingList="cdkDropList"
+        id="pending-list"
+        [cdkDropListData]="pending"
+        [cdkDropListDisabled]="false"
+        cdkDropListSortingDisabled="false"
+        [cdkDropListConnectedTo]="[inProgressList, completedList]"
+        class="task-container"
+      >
+        <div
+          *ngFor="let task of pending; let i = index"
+          class="task-card card-pending"
+          cdkDrag
+          [cdkDragData]="task"
+        >
+          <div class="card-header">
+            <span class="status-badge">{{ getStatusIcon(task.status) }} {{ task.status }}</span>
+          </div>
+          <h3 class="task-title">{{ task.title }}</h3>
+          <p class="task-desc">{{ task.description }}</p>
+          <div class="task-meta">
+            <span class="due-date">📅 {{ task.dueDate | date:'mediumDate' }}</span>
+          </div>
+          <div class="card-footer">
+            <button class="btn ghost" (click)="view(task)">View</button>
+            <button class="btn ghost" (click)="edit(task)" [disabled]="task.completed">Edit</button>
+            <button class="btn primary" (click)="markCompleted(task)" [disabled]="task.completed">{{ task.completed ? 'Done' : 'Complete' }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IN PROGRESS COLUMN -->
+    <div class="kanban-column">
+      <div class="column-header">
+        <h2>⚙️ In Progress</h2>
+        <span class="count">{{ inProgress.length }}</span>
+      </div>
+      <div
+        cdkDropList
+        #inProgressList="cdkDropList"
+        id="inProgress-list"
+        [cdkDropListData]="inProgress"
+        [cdkDropListDisabled]="false"
+        cdkDropListSortingDisabled="false"
+        [cdkDropListConnectedTo]="[pendingList, completedList]"
+        class="task-container"
+      >
+        <div
+          *ngFor="let task of inProgress; let i = index"
+          class="task-card card-progress"
+          cdkDrag
+          [cdkDragData]="task"
+        >
+          <div class="card-header">
+            <span class="status-badge">{{ getStatusIcon(task.status) }} {{ task.status }}</span>
+          </div>
+          <h3 class="task-title">{{ task.title }}</h3>
+          <p class="task-desc">{{ task.description }}</p>
+          <div class="task-meta">
+            <span class="due-date">📅 {{ task.dueDate | date:'mediumDate' }}</span>
+          </div>
+          <div class="card-footer">
+            <button class="btn ghost" (click)="view(task)">View</button>
+            <button class="btn ghost" (click)="edit(task)" [disabled]="task.completed">Edit</button>
+            <button class="btn primary" (click)="markCompleted(task)" [disabled]="task.completed">{{ task.completed ? 'Done' : 'Complete' }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPLETED COLUMN -->
+    <div class="kanban-column">
+      <div class="column-header">
+        <h2>✅ Completed</h2>
+        <span class="count">{{ completed.length }}</span>
+      </div>
+      <div
+        cdkDropList
+        #completedList="cdkDropList"
+        id="completed-list"
+        [cdkDropListData]="completed"
+        [cdkDropListDisabled]="false"
+        cdkDropListSortingDisabled="false"
+        [cdkDropListConnectedTo]="[pendingList, inProgressList]"
+        class="task-container"
+      >
+        <div
+          *ngFor="let task of completed; let i = index"
+          class="task-card card-completed"
+          cdkDrag
+          [cdkDragData]="task"
+        >
+          <div class="card-header">
+            <span class="status-badge">{{ getStatusIcon(task.status) }} {{ task.status }}</span>
+          </div>
+          <h3 class="task-title">{{ task.title }}</h3>
+          <p class="task-desc">{{ task.description }}</p>
+          <div class="task-meta">
+            <span class="due-date">📅 {{ task.dueDate | date:'mediumDate' }}</span>
+          </div>
+          <div class="card-footer">
+            <button class="btn ghost" (click)="view(task)">View</button>
+            <button class="btn ghost" (click)="edit(task)" [disabled]="task.completed">Edit</button>
+            <button class="btn primary" (click)="markCompleted(task)" [disabled]="task.completed">{{ task.completed ? 'Done' : 'Complete' }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

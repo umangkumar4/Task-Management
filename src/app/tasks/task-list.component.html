@@ -1,0 +1,43 @@
+<div class="task-page">
+  <div class="task-controls">
+    <div>
+      <input placeholder="Search by title" [(ngModel)]="search" (input)="applyFilters()" />
+      <select [(ngModel)]="statusFilter" (change)="applyFilters()">
+        <option>All</option>
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>Completed</option>
+      </select>
+    </div>
+    <div>
+      <button class="btn" (click)="toggleSort()">Sort by Due Date {{ sortAsc ? '▲' : '▼' }}</button>
+      <button class="btn primary" (click)="newTask()">+ New Task</button>
+    </div>
+  </div>
+
+  <div class="tasks">
+    <div *ngFor="let t of filtered" class="task-card" [ngClass]="{ 'pending': t.status === 'Pending', 'progress': t.status === 'In Progress', 'completed': t.status === 'Completed' }">
+      <div class="card-accent"></div>
+      <div class="task-body">
+        <div class="card-top">
+          <div class="title-row">
+            <h3 class="task-title">{{ t.title }}</h3>
+            <span class="status-pill">{{ t.status }}</span>
+          </div>
+          <p class="desc">{{ t.description }}</p>
+        </div>
+
+        <div class="card-footer">
+          <div class="left-meta">
+            <span class="due">📅 {{ t.dueDate | date:'mediumDate' }}</span>
+          </div>
+          <div class="actions">
+            <button class="btn ghost" (click)="view(t)">View</button>
+            <button class="btn ghost" (click)="edit(t)" [disabled]="t.completed">Edit</button>
+            <button class="btn primary" (click)="markCompleted(t)" [disabled]="t.completed">{{ t.completed ? 'Done' : 'Complete' }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

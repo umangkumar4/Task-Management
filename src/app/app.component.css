@@ -1,0 +1,13 @@
+:host {
+	display: block;
+}
+.app-shell{
+	width: 100%;
+	padding: 24px 20px;
+	margin: 0;
+	box-sizing: border-box;
+	min-height: calc(100vh - 72px);
+}
+
+.page-container{max-width:1200px;margin:0 auto}
+
